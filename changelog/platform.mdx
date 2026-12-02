@@ -8,6 +8,11 @@ Everything that changed on the tenant side of Juiced, including lead routing, di
 
 Looking for changes to the buyer experience? Those live in [Customer portal updates](/changelog/customer-portal).
 
+<Update label="December 2, 2026" description="v3.104.0" tags={["Fixes"]}>
+  - Large [lead exports](/features/leads#exporting-leads) no longer get started a second time while the first run is still building the file, which could leave you with no file and no word about it. If an export does fail, a **Lead export failed** notification now lands in your [notification bell](/features/dashboard#notifications) so you know to try again.
+  - When several charges, refunds or top-ups hit the same customer's [wallet](/features/customers#wallet-management) at the same moment, each one now waits its turn. Before, a busy wallet could occasionally end up with a balance out of step with its [transactions](/features/transactions), or a charge or API funds request could fail instead of going through.
+</Update>
+
 <Update label="December 2, 2026" description="v3.103.0" tags={["New", "Improvements", "Fixes"]}>
   <Frame>
     <img className="block dark:hidden" src="/images/changelog/v3.103.0-light.webp" alt="Juiced release card reading Decide who bids on day one, next to the Who can bid options with Anyone can bid right away selected, between Only customers I approve and After a minimum deposit" />
