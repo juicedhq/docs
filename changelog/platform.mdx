@@ -8,6 +8,28 @@ Everything that changed on the tenant side of Juiced, including lead routing, di
 
 Looking for changes to the buyer experience? Those live in [Customer portal updates](/changelog/customer-portal).
 
+<Update label="December 2, 2026" description="v3.103.0" tags={["New", "Improvements", "Fixes"]}>
+  <Frame>
+    <img className="block dark:hidden" src="/images/changelog/v3.103.0-light.webp" alt="Juiced release card reading Decide who bids on day one, next to the Who can bid options with Anyone can bid right away selected, between Only customers I approve and After a minimum deposit" />
+    <img className="hidden dark:block" src="/images/changelog/v3.103.0-dark.webp" alt="Juiced release card reading Decide who bids on day one, next to the Who can bid options with Anyone can bid right away selected, between Only customers I approve and After a minimum deposit" />
+  </Frame>
+
+  New buyers no longer have to wait on you to start bidding, unless you want them to. Pick the policy that fits how you sell, and every new customer starts with it.
+
+  ## Bidding
+
+  - **Who can bid** under **Configure → Bidding** replaces the old **Minimum deposit for auto-access** field. Choose **Only customers I approve**, **Anyone can bid right away**, or **After a minimum deposit**. It applies to customers created from then on, whether you add them, they sign up, they buy through a checkout page, or your CRM creates them through the API. See [Customer bidding access](/features/bidding#customer-bidding-access).
+  - Nothing changes for you until you pick something. If you required manual approval, you still do, and a deposit amount you set still works. New workspaces start with **Anyone can bid right away**.
+  - The **Can Access Bidding** toggle on the New customer form now starts from your choice, and the API's [create customer](/api-reference/endpoint/v1/customers-create) request uses it when you leave `can_access_bidding` out.
+
+  ## Fixes
+
+  - Signing in with a passkey works again. Since November 26, passkey sign-in (and the passkey step of two-factor sign-in) could fail with "Invalid credential format." Your passkeys were never affected, so there's nothing to set up again. If a sign-in page was already open, refresh it first.
+  - Emails from your own panel, such as your team's sign-in codes and password resets, now always come from Juiced. Teammates who also belong to one of your customers or partners could get them through your [SendGrid](/features/integrations#sendgrid) instead.
+  - If your SendGrid account fails, your customers and partners still get their sign-in codes, password resets, email verification, security notices and invites. Juiced sends them itself, under your company name. Before, a failing SendGrid account could lock them out.
+  - Customer notifications that stay relevant, like a lead assigned, a payment that went through or failed, and dispute updates, now keep retrying for up to two hours when the email or text provider is down, instead of giving up after a few minutes.
+</Update>
+
 <Update label="November 25, 2026" description="v3.100.0" tags={["New", "Improvements"]}>
   <Frame>
     <img className="block dark:hidden" src="/images/changelog/v3.100.0-light.webp" alt="Juiced release card reading Your CRM can now move money and bids, next to the New API key dialog for a GoHighLevel key with all seven abilities checked, from Read customers to Manage bids" />

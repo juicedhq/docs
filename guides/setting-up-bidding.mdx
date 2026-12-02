@@ -18,8 +18,8 @@ For how bidding actually resolves auctions (smart pricing, positions, status rol
 Choose **Configure** in the rail on the far left, then **Bidding** in the sidebar. The page groups four sections (**Global Bid Settings**, **Customer Bidding Access**, **Lead Cap Settings**, and **Budget Settings**). Change whatever you need across all four, then click **Save changes** on the floating save bar that appears at the bottom.
 
 <Frame>
-  <img className="block dark:hidden" src="/images/tenant/settings/bidding-light.webp" alt="Bidding settings page with the Disable all customer bidding switch and the Customer Bidding Access fields" />
-  <img className="hidden dark:block" src="/images/tenant/settings/bidding-dark.webp" alt="Bidding settings page with the Disable all customer bidding switch and the Customer Bidding Access fields" />
+  <img className="block dark:hidden" src="/images/tenant/settings/bidding-light.webp" alt="Bidding settings page with the Disable all customer bidding switch and the Who can bid options set to After a minimum deposit of 500 dollars" />
+  <img className="hidden dark:block" src="/images/tenant/settings/bidding-dark.webp" alt="Bidding settings page with the Disable all customer bidding switch and the Who can bid options set to After a minimum deposit of 500 dollars" />
 </Frame>
 
 ## 2. Configure global bid settings
@@ -38,14 +38,14 @@ The **Customer Bidding Access** section decides who can use bidding, and what ev
 
 | Field | What it does |
 |-------|--------------|
-| **Minimum deposit for auto-access** | The deposit threshold. Once a customer's deposits hit this amount, they automatically get bidding access. Leave blank to require you to grant access manually. |
+| **Who can bid** | Whether new customers can bid. **Only customers I approve** waits for you to grant access, **Anyone can bid right away** lets them bid as soon as they're created, and **After a minimum deposit** grants access once their deposits reach the **Minimum deposit** you enter. It applies to customers created from now on. |
 | **Modal Subject** | Heading on the access-restricted modal a customer sees before they've earned access. |
 | **Modal Body** | Longer explanation on the same modal. Good place to say "Schedule an onboarding call first" or link to your requirements. |
 | **Button Text** | Label on the call-to-action button in the modal. |
 | **Button Link URL** | URL the button opens. Common choices are a Calendly link, your sales form, or your Terms page. |
 
 <Tip>
-To grant or revoke access one customer at a time, use the **Can Access Bidding** toggle when you [edit the customer](/features/customers#creating-and-editing-a-customer). The threshold plus modal is the right tool when you have a consistent policy (e.g., "must deposit &#36;500 before bidding").
+To grant or revoke access one customer at a time, use the **Can Access Bidding** toggle when you [edit the customer](/features/customers#creating-and-editing-a-customer). **Who can bid** plus the modal is the right tool when you have a consistent policy (e.g., "must deposit &#36;500 before bidding").
 </Tip>
 
 ## 4. Decide which lead caps are available
