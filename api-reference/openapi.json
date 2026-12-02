@@ -4608,7 +4608,7 @@
           },
           "can_access_bidding": {
             "type": "boolean",
-            "default": false
+            "description": "Whether the customer can place bids. When you leave it out, it follows your Who can bid setting under Configure → Bidding: true when anyone can bid right away, otherwise false."
           },
           "can_access_club": {
             "type": "boolean",

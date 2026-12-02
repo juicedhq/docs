@@ -206,7 +206,13 @@ This allows tenants to create a fully managed pricing system where they control 
 
 ### Customer bidding access
 
-You can restrict customers from accessing bidding until they've deposited a minimum amount of funds. Set **Minimum deposit for auto-access** under **Customer Bidding Access**; once a customer reaches or surpasses the threshold, bidding access is automatically granted. Leave it blank to grant access by hand with each customer's **Can Access Bidding** toggle.
+**Who can bid** under **Customer Bidding Access** decides whether a new customer can bid as soon as their account exists. It has three options.
+
+- **Only customers I approve** keeps new customers out of bidding until you turn on their **Can Access Bidding** toggle.
+- **Anyone can bid right away** lets new customers bid the moment they're created. New workspaces start with this one.
+- **After a minimum deposit** grants access automatically once a customer's deposits reach the **Minimum deposit** you enter.
+
+The choice applies to customers created from then on, however they arrive (from your panel, by signing up, through a checkout page or through the API). Existing customers keep the access they have, and you can still change any customer's access on their page.
 
 Tenants control the messaging shown to customers in the modal that blocks their access (**Modal Subject**, **Modal Body**, **Button Text**, and **Button Link URL**). This is useful for scenarios like requiring customers to schedule a call with your sales team before they can start bidding.
 
