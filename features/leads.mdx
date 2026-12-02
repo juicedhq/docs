@@ -203,7 +203,7 @@ Reprocessing requires the **leads.reprocess** permission, at least one distribut
 
 **Delete** removes a lead entirely. Use this for test data or leads that should never have entered the system in the first place. Deleting can't be undone.
 
-Only leads that were never assigned can be deleted. Once a lead has gone to a customer or partner, even if it was later returned, it's a record of a sale, so **Delete** no longer appears in its **More actions** menu.
+Only leads that were never assigned can be deleted. Once a lead has gone to a customer or partner, even if it was later returned, it's a record of a sale, so **Delete** no longer appears in its **More actions** menu. Returning it refunds the customer, but it stays in their list as Returned. To keep test leads away from customers in the first place, send them from a source in [test mode](/features/sources#test-mode).
 
 The lead's incoming log is preserved for historical reference. In the logs, the lead column shows a **Deleted** badge instead of the lead's name.
 
@@ -226,6 +226,8 @@ Got leads in a spreadsheet, from an old system or a list you bought? Click **Imp
 The import runs in the background. When it's done, a **Lead import completed** notification in the [notification bell](/features/dashboard#notifications) tells you how many rows came in and how many failed. Click it to download the failed rows as a CSV, fix them, and import that file.
 
 Imported leads don't run through your distribution stages. Each one goes to the [Marketplace](/features/marketplace) when it's on for the lead's type, and otherwise waits as <span className="tone-badge tone-sky">Pending</span>. To send the pending ones through distribution, select them in the list and use [bulk reprocessing](#bulk-reprocessing).
+
+Import brings in leads to sell, not sales history. There's no column for the customer who bought a lead or its status, so a lead you already sold elsewhere comes in unassigned. If the Marketplace is on for its lead type, it's listed for sale.
 
 ## Exporting leads
 

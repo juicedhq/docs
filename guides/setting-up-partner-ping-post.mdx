@@ -11,6 +11,10 @@ Ping/post lets you sell leads to an outside buyer in real time. Juiced pings the
 - A [partner](/guides/adding-a-partner) to connect.
 - The partner's integration spec, covering ping and post URLs, method, authentication, the fields they expect, and what their responses look like for accepted, rejected, and duplicate leads.
 
+<Tip>
+No spec, just a webhook URL? That's common with CRMs and Zapier, and it's enough. Skip the ping and [configure the post](#5-configure-the-post) with that URL, click **Load default mapping** to send every deliverable field, leave **Success Condition** on HTTP Status Code `200`, and run a test. A post-only partner takes leads from a [Round Robin stage](/guides/configuring-distribution-stages#round-robin).
+</Tip>
+
 ## 1. Configure the ping
 
 Open the partner, stay on the **Overview** tab, and in the **Ping/Post** tab click **Configure Ping**.
@@ -64,6 +68,8 @@ Under **Response**, use dot notation for nested paths (like `data.offer.price`) 
 | **Success Condition** | Required. How Juiced knows the partner accepted. Choose **HTTP Status Code** (like `200`), **Key Equals** or **Key Contains** (a key and value, like `status` equals `accepted`), or **Response Contains** (text anywhere in the response). |
 | **Duplicate Condition** | Optional. How Juiced recognizes the partner saying they already have this lead, for example **Response Contains** `duplicate`. |
 
+For a post, only the **Success Condition** decides whether a delivery is Accepted or Rejected. The price and message paths are read when they're there, but a missing price never rejects a post. A ping is different, because its price is the partner's offer, so a ping also counts as rejected when the price is missing or zero. If a post test comes back Rejected with a `200` status, the condition doesn't match what the partner sent back. Switch it to HTTP Status Code `200`, or to **Response Contains** with a word from their reply (like `received`).
+
 Click **Create & continue to testing**.
 
 ## 4. Test it
@@ -82,7 +88,7 @@ Back on the partner, click **Configure Post** and repeat Steps 1 to 4 with the p
 
 ### Passing the ping ID into the post
 
-Many partners want the ID from their ping response sent back with the post. In the post's payload, set that key's value to `{{ response.ping_id }}`, changing the path to wherever the partner's ping response puts its ID (for example `{{ response.data.lead_id }}`). Once the partner has answered at least one ping, its response fields also appear in the field picker under **Ping Response**.
+Many partners want the ID from their ping response sent back with the post. In the post's payload, set that key's value to `{{ response.ping_id }}`, changing the path to wherever the partner's ping response puts its ID (for example `{{ response.data.lead_id }}`). `response` is the partner's whole ping response body, so the path starts at its top level. If their body wraps everything in its own `response` key, like `{"response": {"lead_id": "abc"}}`, the path is `{{ response.response.lead_id }}`. Once the partner has answered at least one ping, its response fields also appear in the field picker under **Ping Response**.
 
 A post test runs on its own, without a ping first, so the value comes out empty there. Check it on the post's deliveries once the first real lead goes through.
 

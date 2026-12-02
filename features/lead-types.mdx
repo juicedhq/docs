@@ -27,6 +27,8 @@ Click a lead type to open it. The **Overview**, **Bidding**, and **Marketplace**
 
 The header has the timeframe picker, **Edit**, and **Archive**. Archiving a lead type also archives all of its bids.
 
+Renaming a lead type is safe. Bids, customer and partner eligibility, and distribution stage conditions all point at the lead type itself, not its name, so they keep working after a rename.
+
 ## Conditions
 
 Each lead type has conditions that determine which leads it matches. A condition can check any of your lead fields, or the lead's **Source**.
@@ -107,6 +109,8 @@ When the fallback option is enabled, two things change.
 - Priority is automatically set to the lowest
 
 To add conditions to a fallback lead type, you must first turn off **Fallback Lead Type**.
+
+If a category has no fallback, a lead that matches none of its lead types is saved as <span className="tone-badge tone-neutral">Uncategorized</span> and isn't sent to anyone. Keep a fallback unless that's what you want.
 
 ## Priority
 

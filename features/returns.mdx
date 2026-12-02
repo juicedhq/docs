@@ -29,7 +29,7 @@ These live on the **Settings** tab.
 | **Hide return percentages from customers** | Shown while tiers are off. Removes the return-rate badge, percentage, and explanatory modal from the customer portal. Return rates are still calculated internally. |
 | **Lead volume lookback** | The assigned lead volume (in dollars) used to calculate return rates and to decide when the new-customer tier stops applying. Defaults to $5,000. |
 | **Return rate message** | Shown to customers who have return tiers disabled. Use `:rate` for their current rate and `:lookback` for the lead volume used to calculate it. |
-| **Lead Returns URL** | A link to your lead return policy, shown in the customer portal. |
+| **Lead Returns URL** | Where customers go to ask for a return, shown as **Lead Returns** in the customer portal's sidebar. Customers can't return leads themselves, so point it at a form, a page, or a `mailto:` link, then return approved leads from the panel. |
 
 Save your changes with the floating save bar.
 
@@ -87,6 +87,8 @@ Individual customers can be excluded from return tiers entirely. Edit the custom
 ## Returning leads
 
 You can return a lead for a customer from their [Leads tab](/features/customers#leads), or from the lead's own page. Returning refunds the lead's price to the customer's wallet (as a **Lead Returned** [transaction](/features/transactions)), and the lead no longer counts against their [lead caps or budgets](/features/budgets-and-caps).
+
+A returned lead isn't put back up for sale on its own. It stays in the customer's lead list marked <span className="tone-badge tone-purple">Returned</span>. To sell it again, open the lead and choose **Process** from **More actions** to run it back through your [distribution stages](/features/distribution).
 
 <Frame>
   <img className="block dark:hidden" src="/images/tenant/customers/customer-leads-light.webp" alt="Customer Leads tab listing assigned leads, where each returnable lead has a Return action" />

@@ -32,6 +32,8 @@ Every bid is placed on a **lead type**. The lead type's bidding settings determi
 
 You set these per lead type on its **Bidding** tab (open **Configure → Lead Types**, pick a lead type, then **Bidding**). Each scope you open gets its own row with **Enabled**, **Fixed**, **Minimum**, **Maximum**, and **Step** values. Customers can only bid on scopes that have an enabled row.
 
+Fixed or range comes down to whether customers compete on price. With **Fixed** on, every bid on that scope is the one price, and nobody can bid above it. To let customers outbid each other, turn **Fixed** off and set a **Minimum**, **Maximum**, and **Step**. These prices only apply to bids. A [Round Robin stage](/guides/configuring-distribution-stages#round-robin) charges its own price instead.
+
 <Frame>
   <img className="block dark:hidden" src="/images/tenant/ingest/lead-type-bidding-light.webp" alt="Lead type Bidding tab with county, state, and nationwide scopes, each showing Enabled, Fixed, Minimum, Maximum, and Step, and a New bidding scope button" />
   <img className="hidden dark:block" src="/images/tenant/ingest/lead-type-bidding-dark.webp" alt="Lead type Bidding tab with county, state, and nationwide scopes, each showing Enabled, Fixed, Minimum, Maximum, and Step, and a New bidding scope button" />

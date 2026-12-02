@@ -18,6 +18,8 @@ Before diving in, let's clear up a common point of confusion. **Customers are no
 
 A single user can access multiple customers (useful for agencies managing several accounts), and a single customer can have multiple users (the whole team can log in). Users authenticate. Customers purchase leads.
 
+Leads, the wallet, and bids all belong to the customer, so every user on a customer sees the same leads and the same balance. To split leads between people, make them separate customers.
+
 ## The customer list
 
 Open **Operate → Customers** to see all your lead buyers.
@@ -130,7 +132,7 @@ Four status cards help you quickly diagnose why a customer might not be receivin
 |--------|---------|
 | <span className="tone-badge tone-success">Available</span> | Balance can cover lead purchases. |
 | <span className="tone-badge tone-warning">Limited</span> | Some bids are held back, because the balance covers their minimum but not the full bid amount. |
-| <span className="tone-badge tone-danger">Exhausted</span> | No bid can compete, because the balance doesn't cover any bid's minimum. |
+| <span className="tone-badge tone-danger">Exhausted</span> | No bid can compete, because the balance doesn't cover any bid's minimum or there are no active bids. |
 
 #### Cap
 
@@ -157,8 +159,10 @@ Rather than showing all four statuses everywhere, Juiced computes a **display st
 |----------------|------------|
 | <span className="tone-badge tone-success">Active</span> | Operational and has available funding |
 | <span className="tone-badge tone-warning">Paused</span> | Manually paused |
-| <span className="tone-badge tone-danger">Inactive</span> | Wallet funding is exhausted (no bid can cover its minimum) |
+| <span className="tone-badge tone-danger">Inactive</span> | Wallet funding is exhausted (no bid can cover its minimum), or the customer has no active bids |
 | <span className="tone-badge tone-neutral">Archived</span> | Account archived |
+
+A new customer shows **Inactive** until they have an active bid their balance can cover. Adding funds alone won't change it. Funding status is worked out from bids, so a customer who only gets leads from [Round Robin stages](/guides/configuring-distribution-stages#round-robin) and has no bids shows **Inactive** even while they're receiving leads.
 
 <Note>
 Display status only reflects operational and funding state. Cap and budget exhaustion show up on the customer's individual **bids** (as <span className="tone-badge tone-danger">Exhausted</span>) rather than changing the customer's own display status. A customer with every bid capped will still show as **Active** if their wallet is funded; they just won't be receiving leads.
@@ -256,6 +260,8 @@ Customers add their own cards from their portal; there's no way to add a card fr
 ## Contacts
 
 Contacts are the email addresses and phone numbers that receive this customer's [notifications](/features/notifications). Each contact can have a name for easier identification.
+
+When a customer is created, their business email becomes their first email contact if [SendGrid](/features/integrations#sendgrid) is connected, and their phone becomes their first phone contact if [Twilio](/features/integrations#twilio) is connected. Customers created before you connected those have no contacts yet, so add them here.
 
 <Frame>
   <img className="block dark:hidden" src="/images/tenant/customers/customer-contacts-light.webp" alt="Customer Contacts tab listing contacts with value, type, and name" />
