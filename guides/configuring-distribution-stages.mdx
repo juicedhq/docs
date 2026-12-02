@@ -58,11 +58,17 @@ The highest acceptable offer wins. Highest Price is terminal, so a winning stage
 
 Rotate leads evenly across a set of customers and/or partners at a flat price.
 
-- **Rotation Scope** sets which past distributions count toward who's "next", either **All Leads Ever Distributed** or **Only Leads Distributed via This Stage**.
-- **Price** is the flat price charged per lead, the same for everyone in the rotation.
+- **Rotation Scope** sets which past distributions count toward who's "next".
+  - **All Leads Ever Distributed** looks at every lead a recipient has received, from any stage, the marketplace, or the Club. Whoever has gone longest without one is next, so all your Round Robin stages share one rotation.
+  - **Only Leads Distributed via This Stage** only counts leads this stage handed out, so each stage keeps its own rotation.
+- **Price** is the flat price charged per lead, the same for everyone in the rotation. It's taken from the customer's balance when the lead is assigned, and a customer whose balance can't cover it is skipped. Leave it empty to deliver for free.
 - **Deliveries per lead** sets how many recipients get each lead.
 - **Customer Settings → Enable Customers** includes customers. **Customer Filter** picks all, only selected, or all except selected customers.
 - **Partner Settings → Enable Partners** offers the same choice for partners.
+
+Round Robin always charges the stage's **Price**. The prices on a lead type's **Bidding** tab (fixed or a range) only apply to bids in a Highest Price stage, so a round-robin-only setup doesn't need bidding scopes, and your customers don't need **Can Access Bidding**. To charge a different price per lead type, add one Round Robin stage per price and give each an [eligibility condition](#4-add-eligibility-conditions-optional) on **Lead Type**.
+
+Two filters decide who's in the rotation for a lead. The stage's **Customer Filter** picks which customers take part at all. Then each customer's own [Lead Eligibility](/features/customers#lead-eligibility) decides which leads they can receive. To give one customer every lead type and another only some, leave the filter on all customers and set **Lead Type** in each customer's Lead Eligibility.
 
 <Frame>
   <img className="block dark:hidden" src="/images/tenant/distribution/stage-round-robin-light.webp" alt="Round Robin stage edit page with Rotation Scope, Price, Deliveries per lead, and Customer Settings" />
