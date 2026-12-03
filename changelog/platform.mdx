@@ -8,6 +8,22 @@ Everything that changed on the tenant side of Juiced, including lead routing, di
 
 Looking for changes to the buyer experience? Those live in [Customer portal updates](/changelog/customer-portal).
 
+<Update label="December 3, 2026" description="v3.105.0" tags={["New", "Fixes"]}>
+  <Frame>
+    <img className="block dark:hidden" src="/images/changelog/v3.105.0-light.webp" alt="Juiced release card reading Retire an offer, keep its numbers, next to the archived Checkout Pages list showing a Black Friday bundle page with an Archived badge, 58 visits, 5 sales, and 5,000 dollars in revenue" />
+    <img className="hidden dark:block" src="/images/changelog/v3.105.0-dark.webp" alt="Juiced release card reading Retire an offer, keep its numbers, next to the archived Checkout Pages list showing a Black Friday bundle page with an Archived badge, 58 visits, 5 sales, and 5,000 dollars in revenue" />
+  </Frame>
+
+  ## New
+
+  - **Archive checkout pages.** When a promotion wraps up, archive its [checkout page](/features/checkout-pages#archiving-a-page) from the page list or its **Overview**. It stops selling right away and leaves your list, while its orders, results and affiliate commissions stay put. **View archived** brings it back into view, and **Restore** returns it to your list, still off until you turn it on.
+  - **Turn off webhook failure emails.** Admins can now switch off **Webhook failure emails** on [their profile](/features/users#your-own-profile) to stop the emails about a [webhook that keeps failing or gets paused](/features/webhooks#automatic-pausing). The alerts still land in the notification bell, and other Admins keep getting their emails unless they opt out too.
+
+  ## Fixes
+
+  - Entering a huge amount (over \$21,474,836) in **Add funds** or **Remove funds** on a [customer's wallet](/features/customers#wallet-management), a custom bid amount, or a lead type's [bidding](/features/bidding) **Minimum**, **Maximum** or **Step** now shows "Enter an amount of \$21,474,836 or less." under the field. Before, the save failed with an error page.
+</Update>
+
 <Update label="December 2, 2026" description="v3.104.0" tags={["Fixes"]}>
   - Large [lead exports](/features/leads#exporting-leads) no longer get started a second time while the first run is still building the file, which could leave you with no file and no word about it. If an export does fail, a **Lead export failed** notification now lands in your [notification bell](/features/dashboard#notifications) so you know to try again.
   - When several charges, refunds or top-ups hit the same customer's [wallet](/features/customers#wallet-management) at the same moment, each one now waits its turn. Before, a busy wallet could occasionally end up with a balance out of step with its [transactions](/features/transactions), or a charge or API funds request could fail instead of going through.
