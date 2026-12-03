@@ -352,6 +352,8 @@ When every delivery to a webhook keeps failing, Juiced warns you first and then 
 - **After 72 hours**, with at least 10 failed deliveries, Juiced pauses the webhook. It shows <span className="tone-badge tone-danger">Paused: failing</span>, and Admins are notified again.
 - **One successful delivery** before the pause ends the run, and the countdown starts over.
 
+Each Admin can turn off these emails for themselves with **Webhook failure emails** on [their profile](/features/users#your-own-profile). The in-app notifications still arrive either way.
+
 A delivery counts as failed once its retries are used up and the request actually reached (or tried to reach) your endpoint. Replays, and deliveries stopped because you paused or edited the webhook, don't count. Partner ping and post endpoints are never paused this way.
 
 The webhook list shows a summary line when any webhook is failing or was paused, and the webhook's own page explains why, including the latest error. Fix the endpoint, then click **Enable webhook**. That clears the warning. Events that failed in the meantime can be [replayed](#replaying-deliveries) once it's back on.

@@ -38,8 +38,8 @@ The name you give a product is shown to buyers on the page and in Stripe Checkou
 The **Pages** tab lists each page with its **Status**, **Price**, **Visits**, **Sales**, and **Revenue**.
 
 <Frame>
-  <img className="block dark:hidden" src="/images/tenant/checkout/checkout-pages-light.webp" alt="Checkout Pages tab listing offer pages with status, price, visits, sales, and revenue" />
-  <img className="hidden dark:block" src="/images/tenant/checkout/checkout-pages-dark.webp" alt="Checkout Pages tab listing offer pages with status, price, visits, sales, and revenue" />
+  <img className="block dark:hidden" src="/images/tenant/checkout/checkout-pages-light.webp" alt="Checkout Pages tab listing two live offer pages with status, price, visits, sales, and revenue, with a View archived (1) link above the list" />
+  <img className="hidden dark:block" src="/images/tenant/checkout/checkout-pages-dark.webp" alt="Checkout Pages tab listing two live offer pages with status, price, visits, sales, and revenue, with a View archived (1) link above the list" />
 </Frame>
 
 | Status | Meaning |
@@ -48,8 +48,9 @@ The **Pages** tab lists each page with its **Status**, **Price**, **Visits**, **
 | <span className="tone-badge tone-neutral">Off</span> | The page's **Live** switch is off |
 | <span className="tone-badge tone-neutral">Ended</span> | The offer's end time has passed |
 | <span className="tone-badge tone-danger">Not selling</span> | The page is on but something is blocking sales. Hover the badge for the reason, for example card payments not being set up, the page having no offers, or a problem with one of its products. |
+| <span className="tone-badge tone-neutral">Archived</span> | You archived the page. It only shows in the archived list. |
 
-Each row has **Edit**, **Preview**, and **Duplicate**.
+Each row has **Edit**, **Preview**, **Duplicate**, and **Archive**.
 
 ### Building a page
 
@@ -104,7 +105,7 @@ In the customer's [transactions](/features/transactions), the credit shows as **
 
 ### Page results
 
-Open a page to see its record, with **Overview**, **Offers**, and **Orders** tabs. **Overview** shows its status, link (with **Copy link**), when the offer ends, and how it's doing. **Edit** is in the header, with **Preview** and **Duplicate** under **More actions**.
+Open a page to see its record, with **Overview**, **Offers**, and **Orders** tabs. **Overview** shows its status, link (with **Copy link**), when the offer ends, and how it's doing. **Edit** is in the header, with **Preview** and **Duplicate** under **More actions**. On **Overview**, that menu also has **Archive** (or **Restore**).
 
 <Frame>
   <img className="block dark:hidden" src="/images/tenant/checkout/checkout-page-detail-light.webp" alt="Checkout page Overview tab with its live link, offer end date, Visits, Sales, Revenue, and New customers stats, and sales by offer with a Recommended badge on the Growth offer" />
@@ -122,6 +123,14 @@ An order paid with a card another of your customers already bought with gets a <
   <img className="block dark:hidden" src="/images/tenant/checkout/checkout-page-orders-light.webp" alt="Checkout page Orders tab listing orders with the date, buyer and offer, customer account, amount paid, credit plus bonus, and Fulfilled or Abandoned status" />
   <img className="hidden dark:block" src="/images/tenant/checkout/checkout-page-orders-dark.webp" alt="Checkout page Orders tab listing orders with the date, buyer and offer, customer account, amount paid, credit plus bonus, and Fulfilled or Abandoned status" />
 </Frame>
+
+### Archiving a page
+
+When a promotion is over, archive its page to clear it out of your list without losing its history. Archiving turns the page off straight away, so its link stops selling and buyers who open it see "This offer is not available right now." Its orders, [results](#results), and affiliate commissions are all kept.
+
+Archive a page from its row on the **Pages** tab, or from **More actions** on its **Overview** tab. Once you've archived something, a **View archived** link (with a count) appears above the list. Archived pages there have a **Restore** button instead of **Archive**.
+
+Restoring a page puts it back in your list but leaves it off, so nothing starts selling by surprise. Turn on its **Live** switch when you're ready. An archived page can't be turned on until you restore it. Duplicating one gives you a normal, unarchived copy, which is handy for rerunning last year's offer.
 
 ## Tracking who referred a customer
 
