@@ -26,12 +26,12 @@ Looking for changes to the buyer experience? Those live in [Customer portal upda
 
   ## Fixes
 
-  - Entering a huge amount (over \$21,474,836) in **Add funds** or **Remove funds** on a [customer's wallet](/features/customers#wallet-management), a custom bid amount, or a lead type's [bidding](/features/bidding) **Minimum**, **Maximum** or **Step** now shows "Enter an amount of \$21,474,836 or less." under the field. Before, the save failed with an error page.
+  - Entering a very large amount in **Add funds** or **Remove funds** on a [customer's wallet](/features/customers#wallet-management), a custom bid amount, or a lead type's [bidding](/features/bidding) **Minimum**, **Maximum** or **Step** now shows the largest amount you can enter under the field, instead of an error page.
 </Update>
 
 <Update label="December 2, 2026" description="v3.104.0" tags={["Fixes"]}>
   - Large [lead exports](/features/leads#exporting-leads) no longer get started a second time while the first run is still building the file, which could leave you with no file and no word about it. If an export does fail, a **Lead export failed** notification now lands in your [notification bell](/features/dashboard#notifications) so you know to try again.
-  - When several charges, refunds or top-ups hit the same customer's [wallet](/features/customers#wallet-management) at the same moment, each one now waits its turn. Before, a busy wallet could occasionally end up with a balance out of step with its [transactions](/features/transactions), or a charge or API funds request could fail instead of going through.
+  - Charges, refunds and top-ups on a customer's [wallet](/features/customers#wallet-management) are more reliable during busy periods.
 </Update>
 
 <Update label="December 2, 2026" description="v3.103.0" tags={["New", "Improvements", "Fixes"]}>
@@ -51,7 +51,7 @@ Looking for changes to the buyer experience? Those live in [Customer portal upda
   ## Fixes
 
   - Signing in with a passkey works again. Since November 26, passkey sign-in (and the passkey step of two-factor sign-in) could fail with "Invalid credential format." Your passkeys were never affected, so there's nothing to set up again. If a sign-in page was already open, refresh it first.
-  - Emails from your own panel, such as your team's sign-in codes and password resets, now always come from Juiced. Teammates who also belong to one of your customers or partners could get them through your [SendGrid](/features/integrations#sendgrid) instead.
+  - Emails from your own panel, such as your team's sign-in codes and password resets, now always come from Juiced.
   - If your SendGrid account fails, your customers and partners still get their sign-in codes, password resets, email verification, security notices and invites. Juiced sends them itself, under your company name. Before, a failing SendGrid account could lock them out.
   - Customer notifications that stay relevant, like a lead assigned, a payment that went through or failed, and dispute updates, now keep retrying for up to two hours when the email or text provider is down, instead of giving up after a few minutes.
 </Update>
@@ -83,7 +83,7 @@ Looking for changes to the buyer experience? Those live in [Customer portal upda
     <img className="hidden dark:block" src="/images/changelog/v3.99.0-dark.webp" alt="Juiced release card reading Your CRM can now pause buyers, next to a customer page marked Paused whose activity shows API key GoHighLevel updated the phone number and then paused the customer" />
   </Frame>
 
-  Your CRM can now do more than create customers. Pause a buyer the moment their invoice bounces, update their details when they change, and archive them when the deal ends, all from GoHighLevel, Zapier, or your own code. Lead categories also get a proper retirement plan, and your Google Tag Manager container stays off every page where customers type a password.
+  Your CRM can now do more than create customers. Pause a buyer the moment their invoice bounces, update their details when they change, and archive them when the deal ends, all from GoHighLevel, Zapier, or your own code. Lead categories also get a proper retirement plan.
 
   ## Customers API
 
@@ -97,7 +97,7 @@ Looking for changes to the buyer experience? Those live in [Customer portal upda
 
   ## Google Tag Manager
 
-  - **Breaking:** Your [Google Tag Manager](/features/integrations#google-tag-manager) container no longer loads on the customer sign-in, sign-up, password reset, and two-factor pages, and a container loaded on an earlier page can't follow a customer onto them. Triggers based on those pages stop firing, including one on `/email/verify`. Use the new `customer_registered` event instead, which Juiced pushes once on the first page after signup that loads your container. See [Tracking signups](/features/integrations#tracking-signups).
+  - **Breaking:** Your [Google Tag Manager](/features/integrations#google-tag-manager) container no longer loads on the customer sign-in, sign-up, password reset, and two-factor pages. Triggers based on those pages stop firing, including one on `/email/verify`. Use the new `customer_registered` event instead, which Juiced pushes once on the first page after signup that loads your container. See [Tracking signups](/features/integrations#tracking-signups).
 
   ## Improvements
 
@@ -136,10 +136,10 @@ Looking for changes to the buyer experience? Those live in [Customer portal upda
 
   ## Customers
 
-  - An [archived customer's](/features/customers#archiving-and-reactivating) email can be used for a new customer. The archived one can't be reactivated while an active customer has its email. A buyer you archived still can't sign up or check out with that email; they're asked to contact you.
+  - An [archived customer's](/features/customers#archiving-and-reactivating) email can be used for a new customer. The archived one can't be reactivated while an active customer has its email.
   - Customers created through the API or a checkout page can have no address. Editing one in the panel only requires the address fields it already has, so you can change something else without making up an address.
   - Customers now sign up with one form that holds their login and their business, and the email they sign in with becomes the customer's billing email. See [Onboarding customers](/guides/onboarding-customers#3-what-the-customer-does).
-  - When someone signs up with an email that already belongs to one of your customers, Juiced emails them that customer's existing invite instead of creating a second customer. If you never invited that email, they're asked to get an invite from you, so nobody gets into a customer you added without your say-so.
+  - Signing up with an email that already belongs to one of your customers no longer creates a second customer for it.
   - **Breaking:** New customers no longer pass through `/app/register-business` after signing up, so a Google Tag Manager trigger on that page stops firing. Switch it to `/email/verify`, where every new customer now lands. See [Your login and signup URLs](/features/registration-and-login#your-login-and-signup-urls).
 </Update>
 
@@ -152,7 +152,6 @@ Looking for changes to the buyer experience? Those live in [Customer portal upda
   ## Fixes
 
   - The **Partner integration complete** email now arrives once a partner's [test-mode source](/features/sources#test-mode) passes every integration check. Before, the post check never passed, so the email was never sent.
-  - Partners' ping lists and live feed now show only pings that signed in with one of their own sources. A ping that fails sign-in no longer shows up for the partner named in its headers. You still see every ping in your own [logs](/features/logs).
 </Update>
 
 <Update label="November 19, 2026" description="v3.95.0" tags={["Improvements", "Fixes"]}>
@@ -173,7 +172,7 @@ Looking for changes to the buyer experience? Those live in [Customer portal upda
   ## Fixes
 
   - A lead posted to the [lead API](/api-reference/endpoint/v1/leads) no longer fails with a server error when a brief internal hiccup happens after the lead is saved. The post is accepted and the lead is distributed as usual.
-  - Pages and API calls no longer hang when Amazon's IP address service is slow or down.
+  - Pages and API calls no longer hang when an outside service is slow to respond.
 </Update>
 
 <Update label="November 18, 2026" description="v3.94.0" tags={["New", "Improvements", "Fixes"]}>
@@ -195,7 +194,7 @@ Looking for changes to the buyer experience? Those live in [Customer portal upda
 
   ## Fixes
 
-  - Custom credential headers like `X-Auth-Token` that were saved on older [outgoing logs](/features/logs#outgoing-logs) before they were masked now show as `[REDACTED]`. Headers with several values also read as one line, like `Accept, Origin`, instead of a bracketed list.
+  - Headers with several values on [outgoing logs](/features/logs#outgoing-logs) now read as one line, like `Accept, Origin`, instead of a bracketed list.
   - Buyers who paid on a [checkout page](/features/checkout-pages) and then signed up on their own, instead of through the invite email, are now sent to that invite, so they join the customer holding their purchase rather than creating a second one. Buyers asked to log in partway through checkout now land back on the offer.
 </Update>
 
@@ -334,7 +333,7 @@ Looking for changes to the buyer experience? Those live in [Customer portal upda
 
   ## Improvements
 
-  - The [ping inspector](/features/logs#ping-inspector) no longer stores credentials a source sends in its headers, such as its API secret on Basic-auth pings or a bearer token. They show as `[REDACTED]`. Headers added by our CDN and hosting are left out, so the **Headers** tab shows what the source actually sent.
+  - The **Headers** tab in the [ping inspector](/features/logs#ping-inspector) is easier to read, showing just the headers your source sent.
   - Any header whose name contains a secret word, like `X-Auth-Token` or `X-Client-Secret`, is now treated as a secret on [webhooks](/features/webhooks), customer webhooks, and partner endpoints. It shows **Saved** with **Replace** once saved, is asked for again when the URL moves to a new host, and is masked in delivery history. See [Saved credentials and secret headers](/features/webhooks#saved-credentials-and-secret-headers).
 
   ## Fixes
@@ -449,7 +448,7 @@ Looking for changes to the buyer experience? Those live in [Customer portal upda
 <Update label="November 5, 2026" description="v3.81.0" tags={["Fixes"]}>
   ## Fixes
 
-  - Unexpected failures now show a short, safe message instead of raw internal error text (database errors, server names or code details). This covers [incoming and outgoing logs](/features/logs), lead timelines, webhook delivery history, and test sends to partners and webhooks. Failed requests to a partner still say what went wrong, such as a timeout, a connection failure or the HTTP status. Older records read the same way.
+  - Unexpected failures now show a short, clear message. This covers [incoming and outgoing logs](/features/logs), lead timelines, webhook delivery history, and test sends to partners and webhooks. Failed requests to a partner still say what went wrong, such as a timeout, a connection failure or the HTTP status. Older records read the same way.
   - The **Error** tab on an [outgoing log](/features/logs#outgoing-logs) shows only the message, without the error class.
   - Password reset emails for your team and your partners now link to the reset page on the domain they asked from, instead of Juiced's central reset page.
 </Update>
@@ -525,7 +524,7 @@ Looking for changes to the buyer experience? Those live in [Customer portal upda
 
   ## Fixes
 
-  - Webhooks and partner pings and posts to endpoints with only IPv4 addresses, which were briefly blocked on October 26, deliver again.
+  - Webhooks and partner pings and posts to some endpoints, which briefly failed to send on October 26, deliver again.
   - A post no longer sees a buyer's balance reduced by their own ping win, which had sent some leads to the Marketplace or sold them below the bid.
   - Auto-upgrade charges only the flat difference between plans, without extra prorated charges on the same invoice.
   - Dropdowns in the tenant panel no longer lock the page while open, so browser extensions can't block selecting an option.

@@ -49,6 +49,7 @@ Rules for adding entries:
 - Prefix breaking changes with `**Breaking:**` and tag the update `Breaking changes`.
 - Group changes inside an update under `##` headings by product area when there are more than a few bullets.
 - Keep `rss: true` in both pages' frontmatter; adding an `<Update>` or editing headings inside one publishes to that page's RSS feed.
+- Security fixes stay quiet. The docs site and this repo's history are public, and RSS readers keep what they fetched, so a published entry can't be taken back. Leave a security fix or hardening out of the changelog unless readers have to act on it, and then say only what works differently now and what to do. Never write what the old behavior was, who could have abused it, how, or for how long ("Before, …"), anything that still works the old way (even as a contrast), or internals (exact numeric limits, column sizes, vendors and infrastructure, internal log or error strings). Never promise readers a security outcome. The same goes for docs pages: describe how things work now, never what used to be wrong.
 
 ## Content strategy
 - Document just enough for user success - not too much, not too little
