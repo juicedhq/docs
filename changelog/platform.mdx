@@ -8,6 +8,21 @@ Everything that changed on the tenant side of Juiced, including lead routing, di
 
 Looking for changes to the buyer experience? Those live in [Customer portal updates](/changelog/customer-portal).
 
+<Update label="December 7, 2026" description="v3.109.0" tags={["New", "Fixes"]}>
+  <Frame>
+    <img className="block dark:hidden" src="/images/changelog/v3.109.0-light.webp" alt="Juiced release card reading Know what to set up next, next to the Guided setup window with Go further guides like Sell every lead, Buy leads from vendors and Protect lead quality, each with its progress" />
+    <img className="hidden dark:block" src="/images/changelog/v3.109.0-dark.webp" alt="Juiced release card reading Know what to set up next, next to the Guided setup window with Go further guides like Sell every lead, Buy leads from vendors and Protect lead quality, each with its progress" />
+  </Frame>
+
+  ## New
+
+  - **Go further guides.** Once you've finished the [setup guide](/get-started/quickstart#3-follow-the-setup-guide), **Guided setup** on the rail now lists seven [Go further](/get-started/quickstart#go-further) guides for what comes next. They cover sending your first lead, selling every lead with a fallback stage, buying leads from vendors, pricing leads by type, protecting lead quality, putting your brand on the portal, and letting customers sign up. Steps tick off on their own as you do them, **Show me** tours the page where each one happens, and **Mark as done** sets a guide aside.
+
+  ## Fixes
+
+  - Clicking the Stripe card on [Integrations](/features/integrations#stripe) before you've connected Stripe now opens a page with a **Connect Stripe** button instead of an "Access denied" error.
+</Update>
+
 <Update label="December 4, 2026" description="v3.106.0" tags={["Fixes"]}>
   - A row in a [lead import](/features/leads#importing-leads) with a blank State, ZIP or County cell no longer fails with a system error. Juiced works out the location from the columns you did fill in, and when it can't, the failed-rows file tells you why.
   - **Import from a spreadsheet** in the [setup guide](/get-started/quickstart#3-follow-the-setup-guide) now refuses a column named after one of the names Juiced [reserves for its own lead data](/guides/adding-fields-to-a-lead-category#title), like `source_id`, just as adding a field by hand does. Rename or uncheck that column to add the rest.
