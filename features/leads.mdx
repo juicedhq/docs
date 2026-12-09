@@ -42,6 +42,8 @@ Open **Operate → Leads** to see every lead in your workspace, newest first, 50
 
 The tabs across the top slice the list by status (**All**, **Assigned**, **Unassigned**, **Duplicates**, **Returned**, **Withheld**, **Pending**, **Marketplace**, **Club**, **Audit**, and **Uncategorized**). Each tab shows a count that respects your current search and filters, so the number tells you exactly how many rows you'll get when you click it. Tabs with nothing in them slide to the end of the row so the statuses that matter stay in view. Hover a tab for a one-line description of what it holds.
 
+The **Club** tab counts only the [Club](/features/club) leads customers can still claim. Once a Club lead has used up its claim cap, it's claimed out and hidden from every tab, much like an archived record. Use the claimed-out filter (below) to bring those leads back into view. If your Club is hidden from customers, the Club tab tells you nobody can claim its leads right now, and users who can manage billing get a **Show it to customers** link to the Club settings.
+
 <Frame>
   <img className="block dark:hidden" src="/images/tenant/leads/leads-list-marketplace-light.webp" alt="Leads list on the Marketplace tab, showing only leads waiting on the marketplace" />
   <img className="hidden dark:block" src="/images/tenant/leads/leads-list-marketplace-dark.webp" alt="Leads list on the Marketplace tab, showing only leads waiting on the marketplace" />
@@ -56,7 +58,8 @@ Click **Filters** to narrow things down further. You can filter by any of these.
 - **Lead types**, **States**, and **Counties** (multi-country workspaces see their regional labels instead)
 - **Sources**, **Customers**, and **Partners**
 - **Assigned scope** (County, State, Nationwide, Marketplace, or Posted)
-- **Test mode** (real leads by default, or test leads only)
+- **Claimed-out _your Club_ leads** (hidden by default, or shown with the rest, or shown on their own)
+- **Test mode**, a switch that shows only test leads when it's on (it's off by default, so you see real leads)
 - **Value** range and **Created** date range
 
 <Frame>
@@ -252,7 +255,7 @@ Exports include **all** of your custom fields, regardless of whether they're mar
 Leads submitted through a source with [test mode](/features/sources#test-mode) enabled are marked as test data.
 
 - They're hidden from the Leads list by default.
-- You can view them by setting the **Test mode** filter to test leads only.
+- You can view them by turning on the **Test mode** switch under **Filters**.
 - They display a <span className="tone-badge tone-warning">Test Mode</span> badge on the lead page.
 
 [Deterministic test zips](/features/sources#testing-with-zip-codes) produce specific statuses depending on the zip code used. Leads submitted with any other zip code are forced to **Audit** status to prevent distribution.

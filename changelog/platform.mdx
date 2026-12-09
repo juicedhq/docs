@@ -8,6 +8,18 @@ Everything that changed on the tenant side of Juiced, including lead routing, di
 
 Looking for changes to the buyer experience? Those live in [Customer portal updates](/changelog/customer-portal).
 
+<Update label="December 9, 2026" description="v3.111.0" tags={["Improvements", "Fixes"]}>
+  ## Improvements
+
+  - **The Club tab shows what's still claimable.** On [Leads](/features/leads#status-tabs), the **Club** tab now counts only the [Club](/features/club) leads customers can still claim. Leads that have used up their claim cap are hidden from every tab by default. A new **Claimed-out _your Club_ leads** filter shows them alongside the rest or on their own, and **Export all leads** still includes them.
+  - When your Club is hidden from customers, the **Club** tab says so, with a link to show it if you can manage billing.
+  - **Test mode** under **Filters** on Leads is now a simple on/off switch.
+
+  ## Fixes
+
+  - Changing the event on a [webhook](/features/webhooks) more than once while you have unsaved changes no longer asks whether you want to leave the page.
+</Update>
+
 <Update label="December 7, 2026" description="v3.109.0" tags={["New", "Fixes"]}>
   <Frame>
     <img className="block dark:hidden" src="/images/changelog/v3.109.0-light.webp" alt="Juiced release card reading Know what to set up next, next to the Guided setup window with Go further guides like Sell every lead, Buy leads from vendors and Protect lead quality, each with its progress" />
