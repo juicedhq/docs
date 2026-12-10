@@ -26,17 +26,17 @@ Every bid is placed on a **lead type**. The lead type's bidding settings determi
 |---------|-----------------|
 | **Which scopes are available** | Can customers bid at the county, state, or nationwide level? |
 | **Fixed price vs. range** | Is there a single set price, or can customers bid within a range? |
-| **Minimum bid** | The floor price to participate (or the only price when fixed pricing is enabled) |
+| **Minimum bid** | The floor price to participate (or the only price when fixed pricing is enabled), with optional [minimums for particular states or counties](/features/lead-types#location-minimums) |
 | **Maximum bid** | The ceiling (hidden when fixed pricing is enabled) |
 | **Bid increments** | The step between valid bid amounts (hidden when fixed pricing is enabled) |
 
-You set these per lead type on its **Bidding** tab (open **Configure → Lead Types**, pick a lead type, then **Bidding**). Each scope you open gets its own row with **Enabled**, **Fixed**, **Minimum**, **Maximum**, and **Step** values. Customers can only bid on scopes that have an enabled row.
+You set these per lead type on its **Bidding** tab (open **Configure → Lead Types**, pick a lead type, then **Bidding**). Each scope you open gets its own row with **Enabled**, **Fixed**, **Minimum**, **Location minimums**, **Maximum**, and **Step** values. Customers can only bid on scopes that have an enabled row.
 
 Fixed or range comes down to whether customers compete on price. With **Fixed** on, every bid on that scope is the one price, and nobody can bid above it. To let customers outbid each other, turn **Fixed** off and set a **Minimum**, **Maximum**, and **Step**. These prices only apply to bids. A [Round Robin stage](/guides/configuring-distribution-stages#round-robin) charges its own price instead.
 
 <Frame>
-  <img className="block dark:hidden" src="/images/tenant/ingest/lead-type-bidding-light.webp" alt="Lead type Bidding tab with county, state, and nationwide scopes, each showing Enabled, Fixed, Minimum, Maximum, and Step, and a New bidding scope button" />
-  <img className="hidden dark:block" src="/images/tenant/ingest/lead-type-bidding-dark.webp" alt="Lead type Bidding tab with county, state, and nationwide scopes, each showing Enabled, Fixed, Minimum, Maximum, and Step, and a New bidding scope button" />
+  <img className="block dark:hidden" src="/images/tenant/ingest/lead-type-bidding-light.webp" alt="Lead type Bidding tab with county, state, and nationwide scopes, each showing Enabled, Fixed, Minimum, Location minimums, Maximum, and Step, and a New bidding scope button" />
+  <img className="hidden dark:block" src="/images/tenant/ingest/lead-type-bidding-dark.webp" alt="Lead type Bidding tab with county, state, and nationwide scopes, each showing Enabled, Fixed, Minimum, Location minimums, Maximum, and Step, and a New bidding scope button" />
 </Frame>
 
 ### Scopes
@@ -51,6 +51,8 @@ The scope defines the geographic reach of a bid.
 
 Which scopes customers can use also depends on your [deepest location layer](/features/company-profile#locations). At state depth there are no county bids, and at country depth only nationwide bids. Scope names follow your country (a **Province** in Canada, a **Municipality** in Latvia) or the names you've set yourself.
 
+State and county scopes can also charge more (or less) in particular places. Give California a higher minimum than the rest of your states, for example, with [location minimums](/features/lead-types#location-minimums). A bid always uses the minimum of its own scope and location.
+
 Broader scopes typically mean more lead volume but also more competition. A nationwide bid competes with every other nationwide bid on that lead type, plus all the state and county bids for the lead's specific location.
 
 ## Creating a bid
@@ -63,7 +65,7 @@ The bid form asks for three things.
 2. Pick a **Lead type**. Only lead types that accept bids for that location are listed.
 3. Pick an amount for **My bid**. The form shows the current **Top bid** for that lead type and location so you know what you're up against.
 
-The amounts offered follow the lead type's minimum, maximum, and step. Because you're the one running the stand, the tenant form also offers amounts **below minimum** and a **Custom** amount, which the customer's own form doesn't.
+The amounts offered follow the lead type's minimum (or the location's own minimum, when it has one), maximum, and step. Because you're the one running the stand, the tenant form also offers amounts **below minimum** and a **Custom** amount, which the customer's own form doesn't.
 
 ### Optional limits
 
@@ -224,7 +226,7 @@ Tenants control the messaging shown to customers in the modal that blocks their 
 
 Smart pricing ensures customers only pay what's necessary to win a lead, not their maximum bid. When a customer wins an auction, they pay one increment above the next highest bidder, regardless of how high they bid.
 
-For example, if the minimum bid is &#36;10 with &#36;10 increments, and a customer bids &#36;100 while the next closest bidder is at &#36;10, the winner pays &#36;20, not &#36;100.
+For example, if the minimum bid is &#36;10 with &#36;10 increments, and a customer bids &#36;100 while the next closest bidder is at &#36;10, the winner pays &#36;20, not &#36;100. With nobody else bidding, the winner pays the minimum for the bid's location, which is the scope's default unless that state or county has a [minimum of its own](/features/lead-types#location-minimums).
 
 This encourages customers to bid their true maximum since they won't overpay when competition is low. It also means customers can confidently bid for top position without worrying about the actual price until the lead is won.
 
