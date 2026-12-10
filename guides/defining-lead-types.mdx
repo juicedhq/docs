@@ -115,16 +115,17 @@ A new lead type has no bidding scopes, which means customers can't bid on it yet
 | **Minimum** | The lowest bid a customer can place. When Fixed Price is on, this becomes the single price. |
 | **Maximum** | The highest bid a customer can place. Must be greater than or equal to Minimum. |
 | **Step** | The increment between allowed bid values. Can't be larger than Maximum. |
+| **Minimum by state** / **by county** | Optional, on State and County scopes. Groups of states or counties with their own minimum. See [Location minimums](/features/lead-types#location-minimums). |
 
 <Tip>
 **Fixed Price** is the right choice for flat-rate pricing where you don't want price competition, since every customer pays the same. Use the range (Minimum/Maximum/Step) when you want customers competing on price.
 </Tip>
 
-Save the scope. It appears in the **Bidding Scopes** table with its **Scope**, **Enabled** status, **Fixed** price, **Minimum**, **Maximum**, and **Step**. Use a row's actions to **Edit** or **Delete** it.
+Save the scope. It appears in the **Bidding Scopes** table with its **Scope**, **Enabled** status, **Fixed** price, **Minimum**, **Location minimums**, **Maximum**, and **Step**. Use a row's actions to **Edit** or **Delete** it.
 
 <Frame>
-  <img className="block dark:hidden" src="/images/tenant/ingest/lead-type-bidding-light.webp" alt="Bidding tab listing the lead type's bidding scopes with enabled status, fixed price, minimum, maximum, and step" />
-  <img className="hidden dark:block" src="/images/tenant/ingest/lead-type-bidding-dark.webp" alt="Bidding tab listing the lead type's bidding scopes with enabled status, fixed price, minimum, maximum, and step" />
+  <img className="block dark:hidden" src="/images/tenant/ingest/lead-type-bidding-light.webp" alt="Bidding tab listing the lead type's bidding scopes with enabled status, fixed price, minimum, location minimums, maximum, and step" />
+  <img className="hidden dark:block" src="/images/tenant/ingest/lead-type-bidding-dark.webp" alt="Bidding tab listing the lead type's bidding scopes with enabled status, fixed price, minimum, location minimums, maximum, and step" />
 </Frame>
 
 <Note>

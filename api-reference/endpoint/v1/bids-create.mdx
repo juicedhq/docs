@@ -28,7 +28,7 @@ When something's off, the error names the field, such as `location.country`, `lo
 
 ## Amount and minimum
 
-`amount` is in dollars, with at most 2 decimal places. It can be below the lead type's minimum, as it can when you bid for a customer in Juiced. The bid comes back with `minimum` and `below_minimum` so you can spot it.
+`amount` is in dollars, with at most 2 decimal places. It can be below the minimum for its location, as it can when you bid for a customer in Juiced. That minimum is the scope's default unless the state or county has [one of its own](/features/lead-types#location-minimums). The bid comes back with `minimum` and `below_minimum` so you can spot it.
 
 ## Caps and budgets
 

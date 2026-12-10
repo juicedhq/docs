@@ -151,11 +151,31 @@ Use **Fixed Price** when you want all customers to pay the same amount for leads
 Each scope can only be added once per lead type. The maximum must be at least the minimum, and the step can't be larger than the maximum.
 
 <Frame>
-  <img className="block dark:hidden" src="/images/tenant/ingest/lead-type-bidding-light.webp" alt="Lead type Bidding tab with a Bidding Scopes table showing Scope, Enabled, Fixed, Minimum, Maximum, and Step" />
-  <img className="hidden dark:block" src="/images/tenant/ingest/lead-type-bidding-dark.webp" alt="Lead type Bidding tab with a Bidding Scopes table showing Scope, Enabled, Fixed, Minimum, Maximum, and Step" />
+  <img className="block dark:hidden" src="/images/tenant/ingest/lead-type-bidding-light.webp" alt="Lead type Bidding tab with a Bidding Scopes table showing Scope, Enabled, Fixed, Minimum, Location minimums, Maximum, and Step, with 1 group of 4 counties on County and 2 groups of 5 states on State" />
+  <img className="hidden dark:block" src="/images/tenant/ingest/lead-type-bidding-dark.webp" alt="Lead type Bidding tab with a Bidding Scopes table showing Scope, Enabled, Fixed, Minimum, Location minimums, Maximum, and Step, with 1 group of 4 counties on County and 2 groups of 5 states on State" />
 </Frame>
 
 Until at least one bidding scope is enabled for a lead type, customers won't see any bidding options when they try to place a bid.
+
+### Location minimums
+
+A California lead and a Wyoming lead rarely sell for the same price, so a **State** or **County** scope can set its own minimum for particular states or counties. Open the scope with **Edit** (or create it), and below the prices you'll find **Minimum by state** (or **by county**, following your [location names](/features/company-profile#locations)). Click **Add group**, enter the group's **Minimum**, and add the states or counties it covers. For counties, type at least two letters to search.
+
+<Frame>
+  <img className="block dark:hidden" src="/images/tenant/ingest/lead-type-bidding-location-minimums-light.webp" alt="Edit bidding scope dialog for the State scope with a 5 dollar default minimum, a 15 dollar group for California, Massachusetts and New York, and an 8 dollar group for Florida and Texas" />
+  <img className="hidden dark:block" src="/images/tenant/ingest/lead-type-bidding-location-minimums-dark.webp" alt="Edit bidding scope dialog for the State scope with a 5 dollar default minimum, a 15 dollar group for California, Massachusetts and New York, and an 8 dollar group for Florida and Texas" />
+</Frame>
+
+Each group previews the bid amounts it allows, and the **Location minimums** column on the Bidding tab sums them up (for example, "2 groups · 5 states"). A few rules keep it predictable.
+
+- **Anywhere not in a group uses the scope's default minimum.** A county that isn't in a group uses the County scope's default, not a minimum you set for its state.
+- **A state or county belongs to one group.** Adding it to a second group moves it there.
+- **A group's minimum can't be more than the scope's maximum.** The bid amounts still go up by the scope's step, up to its maximum.
+- **With Fixed Price on, groups set a price instead.** Each group's states or counties sell at that one price.
+- **A bid follows its own scope.** A nationwide bid on a Texas lead still uses the Nationwide minimum, and a state bid on Texas uses the Texas minimum.
+- **Nationwide scopes have no location minimums.** Switching a scope to a different level clears its groups.
+
+A location's minimum works everywhere the default used to. It sets the amounts customers can pick in their [bid form](/customer-portal/bids), the floor for [smart pricing](/features/bidding#smart-pricing), and whether a wallet or budget can still cover a bid. Existing bids keep their amounts when you raise a minimum, so a bid that ends up under its new minimum stays in place as a below-minimum bid.
 
 ## Marketplace settings
 

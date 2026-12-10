@@ -8,6 +8,25 @@ Everything that changed on the tenant side of Juiced, including lead routing, di
 
 Looking for changes to the buyer experience? Those live in [Customer portal updates](/changelog/customer-portal).
 
+<Update label="December 10, 2026" description="v3.113.0" tags={["New", "Improvements"]}>
+  <Frame>
+    <img className="block dark:hidden" src="/images/changelog/v3.113.0-light.webp" alt="Juiced release card reading Minimum bids by state and county, next to a Minimum by state section with a 15 dollar group for California, Massachusetts and New York and an 8 dollar group for Florida and Texas" />
+    <img className="hidden dark:block" src="/images/changelog/v3.113.0-dark.webp" alt="Juiced release card reading Minimum bids by state and county, next to a Minimum by state section with a 15 dollar group for California, Massachusetts and New York and an 8 dollar group for Florida and Texas" />
+  </Frame>
+
+  Not every state squeezes out the same value. A State or County bidding scope can now set its own minimum bid for the places where leads are worth more (or less), while everywhere else keeps the scope's default.
+
+  ## New
+
+  - **Location minimums.** On a lead type's **Bidding** tab, edit a State or County scope and use **Add group** under **Minimum by state** (or **by county**) to give a group of states or counties its own minimum, or its own price on a fixed-price scope. The table's new **Location minimums** column sums up each scope's groups. See [Location minimums](/features/lead-types#location-minimums).
+  - A location's minimum sets the bid amounts customers can choose in that state or county, the floor for [smart pricing](/features/bidding#smart-pricing), and whether a customer's balance or budget still covers the bid. Each bid follows its own scope, so a nationwide bid keeps the Nationwide minimum everywhere.
+  - Existing bids keep their amounts when you raise a minimum. Through the [API](/api-reference/endpoint/v1/bids-get), a bid's `minimum` is now the one for its location, and [List Lead Types](/api-reference/endpoint/v1/lead-types-list) still shows each scope's default.
+
+  ## Improvements
+
+  - The dashboard and the [setup guide](/get-started/quickstart#3-follow-the-setup-guide) no longer offer to book an onboarding call. Getting set up is guided right in the app.
+</Update>
+
 <Update label="December 10, 2026" description="v3.112.0" tags={["New", "Improvements"]}>
   <Frame>
     <img className="block dark:hidden" src="/images/changelog/v3.112.0-light.webp" alt="Juiced release card reading Billing, right in your panel, next to the Plans list on Usage and Billing showing every plan with how much of its revenue limit this cycle uses, Switch and Move at renewal buttons, and Ginger Shot marked Doesn't fit" />

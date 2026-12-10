@@ -79,8 +79,8 @@ Tenant settings are done; now move to the per-lead-type bidding configuration. O
 The tab shows a **Bidding Scopes** table of the scopes that currently exist on this lead type. If there are none, customers can't bid on it yet. Click **New bidding scope** in the top-right.
 
 <Frame>
-  <img className="block dark:hidden" src="/images/tenant/ingest/lead-type-bidding-light.webp" alt="Lead type Bidding tab with county, state, and nationwide scope rows and a New bidding scope button" />
-  <img className="hidden dark:block" src="/images/tenant/ingest/lead-type-bidding-dark.webp" alt="Lead type Bidding tab with county, state, and nationwide scope rows and a New bidding scope button" />
+  <img className="block dark:hidden" src="/images/tenant/ingest/lead-type-bidding-light.webp" alt="Lead type Bidding tab with county, state, and nationwide scope rows, location minimums on the county and state rows, and a New bidding scope button" />
+  <img className="hidden dark:block" src="/images/tenant/ingest/lead-type-bidding-dark.webp" alt="Lead type Bidding tab with county, state, and nationwide scope rows, location minimums on the county and state rows, and a New bidding scope button" />
 </Frame>
 
 The dialog has these fields.
@@ -93,6 +93,7 @@ The dialog has these fields.
 | **Minimum** / **Price** | Required. The floor bid (or the only price if fixed). |
 | **Maximum** | Required for range pricing. The ceiling bid; must be at least the minimum. Hidden when Fixed Price is on. |
 | **Step** | Required for range pricing. The increment between valid bid amounts. For example, step `5.00` means customers can bid `$10, $15, $20…` but not `$12`. It can't be more than the maximum. Hidden when Fixed Price is on. |
+| **Minimum by state** / **by county** | Optional, on State and County scopes. Click **Add group** to give some states or counties their own minimum (or price), such as a higher one for California. Everywhere else uses the minimum above. See [Location minimums](/features/lead-types#location-minimums). |
 
 Click **Create**. The scope appears in the table. Repeat for each scope you want to open (county, state, nationwide).
 

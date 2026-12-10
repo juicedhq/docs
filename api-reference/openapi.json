@@ -5059,7 +5059,7 @@
               "number",
               "null"
             ],
-            "description": "The lead type's minimum bid at this scope, in dollars. `null` when the lead type has no bidding set up at this scope."
+            "description": "The minimum bid for this bid's scope and location, in dollars. That's the state's or county's own minimum when it has one, and the scope's default otherwise. `null` when the lead type has no bidding set up at this scope."
           },
           "below_minimum": {
             "type": "boolean",
@@ -5254,7 +5254,7 @@
             "type": "number",
             "minimum": 0.01,
             "maximum": 21474836,
-            "description": "What the customer bids for a lead, in dollars with at most 2 decimal places. It can be below the lead type's minimum, which `below_minimum` flags."
+            "description": "What the customer bids for a lead, in dollars with at most 2 decimal places. It can be below the minimum for its location, which `below_minimum` flags."
           },
           "daily_lead_cap": {
             "type": [
@@ -5433,7 +5433,7 @@
                     "number",
                     "null"
                   ],
-                  "description": "The minimum bid at this scope, in dollars."
+                  "description": "The scope's default minimum bid, in dollars. Some states or counties can have a minimum of their own, which shows as `minimum` on a bid there."
                 }
               }
             }
