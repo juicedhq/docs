@@ -119,6 +119,8 @@ The **Orders** tab lists every order, with the buyer, the customer account, what
 
 An order paid with a card another of your customers already bought with gets a <span className="tone-badge tone-warning">Repeat card</span> badge under its customer account, with a **Same card as** link to that customer, when that customer couldn't have claimed the offer themselves (it isn't for them, they've hit its claim limit, or it includes the Club and they're already a member). That's usually the same buyer back under a new email. The order is still delivered, because they've paid, so review it and refund it if you need to.
 
+To refund an order, refund the payment in your Stripe dashboard. The order's **Paid** amount then shows how much was refunded. Juiced doesn't take back the wallet credit, bonus, Club membership, or affiliate commission on its own, so undo whichever of those you need to. See [Refunding money to a customer](/guides/managing-customer-finances#refunding-money-to-a-customer).
+
 <Frame>
   <img className="block dark:hidden" src="/images/tenant/checkout/checkout-page-orders-light.webp" alt="Checkout page Orders tab listing orders with the date, buyer and offer, customer account, amount paid, credit plus bonus, and Fulfilled or Abandoned status" />
   <img className="hidden dark:block" src="/images/tenant/checkout/checkout-page-orders-dark.webp" alt="Checkout page Orders tab listing orders with the date, buyer and offer, customer account, amount paid, credit plus bonus, and Fulfilled or Abandoned status" />
