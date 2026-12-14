@@ -61,4 +61,15 @@ A lead arrives at a **source** → gets classified against the source's **lead c
 
 That's the whole loop. Everything else in Juiced (budgets and caps, duplicate detection, returns, notifications, webhooks) exists to make that loop run cleanly at scale.
 
+## What Juiced leaves to other tools
+
+Juiced runs the sale. A few jobs around it happen elsewhere, so plan for them before your first lead arrives.
+
+- **Finding leads and buyers.** Juiced doesn't generate leads or supply buyers. You bring your own [sources](/features/sources), [customers](/features/customers), and [partners](/features/partners).
+- **DNC and litigator scrubbing.** Juiced doesn't check leads against Do Not Call or TCPA litigator lists. Scrub them in your form or with a scrubbing service before you post them to Juiced.
+- **Checking that a number or inbox is real.** [Phone and email fields](/features/lead-categories#contact-information) check that a value is in a valid format, not that the number is connected or the inbox exists.
+- **Consent certificates.** Juiced doesn't create TrustedForm or Jornaya certificates. Add their script to your form and send the certificate URL as a field. See [Sending leads from other tools](/guides/sending-leads-from-other-tools).
+- **Delivery schedules.** There's no setting for the days or hours a buyer receives leads. Customers [pause their bids](/customer-portal/bids) or their whole account when they need a break.
+- **Other currencies and countries.** Everything is in [US dollars](/features/payments-and-deposits), and leads can come from the [countries you operate in](/features/company-profile#operating-countries) (the United States, Canada, Australia, and Latvia).
+
 Ready to build one? Head to the [Quickstart](/get-started/quickstart).

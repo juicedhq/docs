@@ -40,6 +40,8 @@ Open the **More actions** (⋯) menu in the header and choose **Add funds**.
 
 The balance updates right away and the deposit appears in the customer's transactions as **Funds Added By Tenant**. No card is charged and nothing goes through Stripe, so it's free. Use it for money you've collected some other way, or for credits.
 
+Want to give a new customer a few free leads to try you out? Add funds as a credit worth those leads, with a description like "Welcome credit". They're charged for each lead as usual, and the credit runs out on its own.
+
 <Tip>
 Always fill in the receipt URL for real money. When someone asks about this deposit in six months, you'll have the answer one click away.
 </Tip>
@@ -91,6 +93,17 @@ You can only turn auto recharge on when Stripe is connected (otherwise you'll se
 ## 7. Check payment methods
 
 The **Payment Methods** tab lists the customer's saved cards with their **Status** and **Expiration**. You can **Make default** (the default card is the one auto recharge uses) or **Remove** a card, but not add one. Customers add cards from their portal, so card details never pass through your hands.
+
+## Refunding money to a customer
+
+Juiced doesn't send money back to cards. Card payments go through your own Stripe account, so you refund them from your Stripe dashboard, then square up the customer's wallet in Juiced. What to do depends on what you're refunding.
+
+- **A deposit or auto recharge.** Refund the payment in Stripe, then [remove the same amount](#3-remove-funds) from the wallet with a description like "Refund of 4/21 deposit". Juiced doesn't change the wallet when you refund a deposit in Stripe, so until you remove the funds, the customer can still spend them.
+- **A checkout page order.** Refund it in Stripe. The order's **Paid** amount on the page's **Orders** tab then shows how much was refunded. Juiced records the refund but doesn't undo the order on its own, so remove the credit and bonus from the wallet, cancel any Club membership the offer started, and **Void** the affiliate's commission if there is one. See [Checkout Pages](/features/checkout-pages#page-results).
+- **A Club subscription.** Cancel it from the customer's **More actions** menu with **Immediately** and tick **Refund the last payment** to refund through Stripe without leaving Juiced. Refunding a renewal in Stripe directly doesn't end the customer's access. See [Cancelling a customer's subscription](/features/subscription-products#cancelling-a-customers-subscription).
+- **A lead.** Use a [return](/features/returns) instead. It puts the lead's price back in the wallet as wallet credit, not on their card.
+
+Wallet balances never expire, so there's no deadline for any of this. A customer who leaves with money in their wallet keeps it until you remove it.
 
 ## When a customer says they can't buy
 
