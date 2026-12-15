@@ -290,6 +290,12 @@ Notification preferences appear when you edit a contact, grouped as shown below.
 
 Each contact has its own settings, so you can route different alerts to different people or channels. Whether a message actually goes out by email or text also depends on your [notification templates](/features/notifications) and your SendGrid and Twilio [integrations](/features/integrations).
 
+### Numbers that replied STOP
+
+When Twilio refuses a text because the number replied STOP to your messages, Juiced marks that phone contact <span className="tone-badge tone-warning">Opted out</span> and stops texting it. Every phone contact with the same number, across all your customers, is marked at once. Emails to the customer's email contacts keep going out as usual.
+
+The person can text START to your Twilio number to receive texts again. Once they have, click **Try again** on the contact's row so Juiced texts it again. If the number is still opted out, the next text marks it again. Changing the contact's number also clears the mark.
+
 ## Webhooks
 
 Customer webhooks send lead data to an HTTP endpoint every time a lead is assigned to this customer. You and the customer can both manage them; customers do it from their portal.

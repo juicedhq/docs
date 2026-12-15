@@ -8,6 +8,10 @@ Everything that changed on the tenant side of Juiced, including lead routing, di
 
 Looking for changes to the buyer experience? Those live in [Customer portal updates](/changelog/customer-portal).
 
+<Update label="December 15, 2026" description="v3.116.0" tags={["Improvements"]}>
+  - **Juiced stops texting numbers that replied STOP.** When Twilio refuses a text because a customer's number replied STOP, that [phone contact](/features/customers#numbers-that-replied-stop) shows **Opted out** and Juiced skips it from then on, for every contact with that number across your customers. Once the person texts START to your Twilio number, click **Try again** on the contact's row. Changing the number clears it too.
+</Update>
+
 <Update label="December 10, 2026" description="v3.113.0" tags={["New", "Improvements"]}>
   <Frame>
     <img className="block dark:hidden" src="/images/changelog/v3.113.0-light.webp" alt="Juiced release card reading Minimum bids by state and county, next to a Minimum by state section with a 15 dollar group for California, Massachusetts and New York and an 8 dollar group for Florida and Texas" />
