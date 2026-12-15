@@ -81,18 +81,39 @@ Name is always shown. Use **Columns** to show or hide **Status**, **Address**, *
 Click any row to open the lead. The header shows the lead's name (or "No name provided"), its status, and a <span className="tone-badge tone-warning">Test Mode</span> badge for test leads.
 
 <Frame>
-  <img className="block dark:hidden" src="/images/tenant/leads/lead-detail-light.webp" alt="Lead page with a Contact section and map, a Lead Details grid, and a sidebar showing Details and one delivery to a customer" />
-  <img className="hidden dark:block" src="/images/tenant/leads/lead-detail-dark.webp" alt="Lead page with a Contact section and map, a Lead Details grid, and a sidebar showing Details and one delivery to a customer" />
+  <img className="block dark:hidden" src="/images/tenant/leads/lead-detail-light.webp" alt="Lead page with a Contact section, a Details list marked Submitted where the phone field has a Changed badge and its new number underneath, and a sidebar showing Routing and one delivery to a customer" />
+  <img className="hidden dark:block" src="/images/tenant/leads/lead-detail-dark.webp" alt="Lead page with a Contact section, a Details list marked Submitted where the phone field has a Changed badge and its new number underneath, and a sidebar showing Routing and one delivery to a customer" />
 </Frame>
 
 - **Contact** shows phone, email, and address with one-click call, email, copy, and **Open in Maps** buttons. A map preview appears next to the address when your workspace has maps configured.
-- **Lead Details** lists every custom field collected for the lead.
-- **Details** (sidebar) shows the lead type, source, when it was received, and the lead ID (e.g., `lead_01arz3ndektsv4rrffq69g5fav`).
+- **Details** lists every field defined for the lead, with the value it arrived with. See [Submitted data](#submitted-data).
+- **Routing** (sidebar) shows what Juiced routed the lead on. That's its status, lead type, source, the location it resolved to (postal code, county, state, and country, labelled for the lead's country), its base amount, when it was assigned and received, and the lead ID (e.g., `lead_01arz3ndektsv4rrffq69g5fav`).
 - **Deliveries** (sidebar) lists each customer or partner who received the lead, with the amount charged, the delivery's status, the scope it was won at (County, State, and so on), and the payout owed to the source. Returned deliveries show the amount struck through. If nobody has received it yet, you'll see "This lead hasn't been delivered to anyone yet."
 
+### Submitted data
+
+Juiced keeps a copy of each lead's field values exactly as they came in, before the postal code lookup fills in its location and before anyone edits it. That copy never changes, so **Details** always shows what your source actually sent, even after [edits](#editing-leads) or [enrichment](/features/integrations#enriching-a-single-lead).
+
+When a field's value has moved on since then, you'll see it right next to the original.
+
+- <span className="tone-badge tone-info">Changed</span> means the field has a different value now. The submitted value stays in place, with the current one under it.
+- <span className="tone-badge tone-info">Added</span> means the field arrived empty and has a value now, for example from enrichment.
+
+The location fields (zip, state, county, and country) only show what was sent. What they resolved to, and what routing used, is under **Routing**, so a lead that sent "TX" and resolved to Texas is never flagged.
+
+A badge at the top of **Details** says where the values came from.
+
+- <span className="tone-badge tone-neutral">Submitted</span> means they're from the post that created the lead.
+- <span className="tone-badge tone-neutral">Imported</span> means they're from the CSV row it was [imported](#importing-leads) from.
+- <span className="tone-badge tone-warning">Reconstructed</span> means the original submission wasn't kept, so these are the lead's values from when Juiced started recording submitted data.
+
+Older leads get their copy in the background. Until a lead has one, **Details** shows its current values with a note saying so.
+
+Buyers aren't affected. What they receive in deliveries and webhooks is the lead's current data, the same as before.
+
 <Frame>
-  <img className="block dark:hidden" src="/images/tenant/leads/lead-detail-returned-light.webp" alt="Returned lead with a Returned badge and a delivery whose charged amount is struck through" />
-  <img className="hidden dark:block" src="/images/tenant/leads/lead-detail-returned-dark.webp" alt="Returned lead with a Returned badge and a delivery whose charged amount is struck through" />
+  <img className="block dark:hidden" src="/images/tenant/leads/lead-detail-returned-light.webp" alt="Returned lead with a Returned badge in the header and under Routing, and a delivery whose charged amount is struck through" />
+  <img className="hidden dark:block" src="/images/tenant/leads/lead-detail-returned-dark.webp" alt="Returned lead with a Returned badge in the header and under Routing, and a delivery whose charged amount is struck through" />
 </Frame>
 
 ### Field visibility
