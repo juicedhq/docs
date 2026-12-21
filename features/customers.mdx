@@ -84,7 +84,7 @@ Click any customer to open their record. The header shows the customer's name an
 | Action | What it does |
 |--------|--------------|
 | **Add funds** / **Remove funds** | Adjust the wallet by hand. See [Wallet management](#wallet-management). |
-| **Pause** / **Resume** | Temporarily stop the customer's bidding without archiving them. |
+| **Pause** / **Resume** | Temporarily stop leads going to the customer through bidding and round robin, without archiving them. They see a **Paused** chip in their portal. |
 | **Timeline** | Opens the customer's full activity history. |
 | **Cancel subscription** | Only shown when the customer has a live subscription. See [Subscription products](/features/subscription-products#cancelling-a-customers-subscription). |
 | **Archive** | Archives the customer and their bids. They can no longer receive leads or add funds. |
@@ -224,6 +224,8 @@ Use the **Lead Eligibility** tab to control which leads this customer can receiv
 
 Conditions inside a group must all match (AND), and a lead only needs to match one group (OR). With no conditions, every lead qualifies. These checks apply to **bidding** and **round robin** delivery only; Marketplace purchases and Club claims are not affected.
 
+Only your team sees these conditions. Customers can't view or change them in their portal.
+
 <Note>
 You need permission to update customers to open this tab. Buyers can't view or edit these conditions themselves.
 </Note>
@@ -311,7 +313,7 @@ Click **New webhook** and fill in three sections.
 - **Advanced settings** cover **Method** (POST, PUT, or GET), **Authentication** (None, Basic Auth, or Bearer Token), **Format** (JSON or Form), **Timeout**, and extra **Headers**. Saved credentials and secret headers stay hidden (see [Saved credentials and secret headers](/features/webhooks#saved-credentials-and-secret-headers)).
 - **Payload** is either the **Default payload** (every available field in the standard shape) or a **Custom payload** where you pick fields, rename keys, add static values, or paste your own JSON shape.
 
-Click **Create & continue to testing**. On the edit page you can then test the webhook with a real lead, generated sample data, or test data you add by hand, and see the request and response. On a v1 webhook, the **Signing** section turns on a signature the customer's endpoint can verify (see [Signing](/features/webhooks#signing)).
+Click **Create & continue to testing**. On the edit page you can then test the webhook with a real lead, generated sample data, or test data you add by hand, and see the request and response. If you have several lead categories, you pick a lead type to sample from the ones this customer bids on or, before their first bid, the ones their [lead eligibility](#lead-eligibility) allows. On a v1 webhook, the **Signing** section turns on a signature the customer's endpoint can verify (see [Signing](/features/webhooks#signing)).
 
 Click a webhook to open its overview, which shows delivery stats (total deliveries, success rate, failures, average duration, and last delivery), its settings, and a **Deliveries** list split into **Live** and **Tests**. Filter by result or date, open any delivery to see the request and response, and **Replay** it or use **Bulk replay** if needed (see [Replaying deliveries](/features/webhooks#replaying-deliveries)). **Pause webhook** stops deliveries without deleting it.
 

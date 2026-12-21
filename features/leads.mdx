@@ -201,6 +201,11 @@ Reprocessing runs leads back through your [distribution stages](/features/distri
 
 Every reprocess asks for a **Starting stage**. The list shows your own stages by name, in order. The lead runs that stage and continues through every stage after it.
 
+The list shows stages, not lead types, and reprocessing doesn't change the lead's type. Each stage still checks its [eligibility conditions](/guides/configuring-distribution-stages#4-add-eligibility-conditions-optional) against the lead type shown under **Routing** on the lead page. If no stage from your starting point accepts that lead type, every one is skipped with "Conditions not satisfied" and the lead stays unassigned. To fix it, do one of these, then process the lead again.
+
+- If the lead should be a different type, [reclassify it](#reclassifying-leads).
+- If the type is right, add a stage that accepts it. This is easy to miss for a category's [fallback lead type](/features/lead-types#fallback-lead-types).
+
 #### Single lead
 
 Choose **Process** from a lead's **More actions** menu. This works for a lead in any status, including one flagged as a duplicate at intake. The one exception is a lead that's already been delivered. It must be returned first, so the recipient is refunded before the lead goes anywhere else.
