@@ -102,6 +102,8 @@ Open the lead's log and click **View** next to **Offers**. If the customer is li
 
 Look at the Routing lane. Each stage card says whether it found matches and, if not, why. If every stage came up empty, nobody's bid, partner, or rotation fit the lead. If the last card says the lead went to the marketplace and went unsold, the auction ended without a taker.
 
+If stages were skipped with "Conditions not satisfied", the lead didn't match those stages' eligibility conditions, so customers, budgets, and balances were never checked. Compare the lead type under **Routing** on the lead page with the **Lead Type** conditions on your stages. Often the lead landed in the [fallback lead type](/features/lead-types#fallback-lead-types) and no stage accepts it. See [Reprocessing leads](/features/leads#reprocessing-leads) for how to fix it.
+
 ### "Why is this lead sitting in Audit?"
 
 Look for the stage card from your [Audit stage](/features/audits). The lead matched that stage's eligibility conditions and is waiting for you to review it.

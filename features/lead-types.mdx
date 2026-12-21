@@ -39,7 +39,9 @@ To create a condition, follow these steps.
 2. Choose an operator (options vary based on the field's data type)
 3. Enter a value to check against
 
-You can add as many conditions as needed.
+You can add as many conditions as needed. Text matching ignores upper and lower case, so `Roofing` and `roofing` match the same condition. Intake is stricter for **List of Values** fields: a posted value has to match one of the allowed values exactly, capitals included, or the post is rejected.
+
+Changing a lead type's conditions affects new leads only. Leads you already have keep their type until you [reclassify](/features/leads#reclassifying-leads) or edit them.
 
 ### Available operators
 
@@ -111,6 +113,8 @@ When the fallback option is enabled, two things change.
 To add conditions to a fallback lead type, you must first turn off **Fallback Lead Type**.
 
 If a category has no fallback, a lead that matches none of its lead types is saved as <span className="tone-badge tone-neutral">Uncategorized</span> and isn't sent to anyone. Keep a fallback unless that's what you want.
+
+A fallback only sorts leads. If your distribution stages have **Lead Type** conditions, make sure one of them accepts the fallback type too, or the leads it catches end up Unassigned.
 
 ## Priority
 
